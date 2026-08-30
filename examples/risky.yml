@@ -1,0 +1,26 @@
+name: Risky matrix
+
+on: [push]
+
+jobs:
+  static:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-latest]
+        flavor: [fast]
+        exclude:
+          - os: macos-latest
+            flavor: fast
+        include:
+          - os: windows-latest
+            flavor: debug
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo risky
+
+  generated:
+    strategy:
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo dynamic

@@ -1,0 +1,5 @@
+name: malformed
+jobs:
+  test:
+    strategy:
+      matrix: [not, a, mapping]

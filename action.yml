@@ -1,0 +1,35 @@
+name: MatrixBeacon
+description: Audit static GitHub Actions matrix expansion without running workflow jobs
+author: KanadeK
+inputs:
+  workflow:
+    description: Workflow YAML path relative to the checkout
+    required: true
+  format:
+    description: Output format (terminal, json, html, or sarif)
+    required: false
+    default: sarif
+  output:
+    description: Report path; omit to print terminal output
+    required: false
+  fail-on:
+    description: Minimum finding severity that fails the action (error or warning)
+    required: false
+    default: error
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install --disable-pip-version-check .
+    - shell: bash
+      env:
+        MB_WORKFLOW: ${{ inputs.workflow }}
+        MB_FORMAT: ${{ inputs.format }}
+        MB_OUTPUT: ${{ inputs.output }}
+        MB_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=(audit "$MB_WORKFLOW" --format "$MB_FORMAT" --fail-on "$MB_FAIL_ON")
+        if [[ -n "$MB_OUTPUT" ]]; then
+          args+=(--output "$MB_OUTPUT")
+        fi
+        python -m matrixbeacon "${args[@]}"

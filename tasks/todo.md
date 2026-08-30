@@ -1,0 +1,12 @@
+- [ ] Implement the typed workflow loader and matrix expansion engine.
+  - Acceptance: static combinations, include, exclude, duplicate, empty, and dynamic cases are represented.
+  - Verify: `pytest tests/test_engine.py -q`
+- [ ] Implement CLI and deterministic terminal/JSON/HTML/SARIF renderers.
+  - Acceptance: output formats share the same report model and exit codes are 0/1/2.
+  - Verify: `pytest tests/test_cli.py -q`
+- [ ] Add examples, docs, action metadata, CI, and release gate.
+  - Acceptance: the healthy and risky fixtures are executable acceptance paths.
+  - Verify: `python scripts/check.py`
+- [ ] Publish and verify the tagged GitHub Release.
+  - Acceptance: public repo, green CI, release assets, isolated install, and public URLs exist.
+  - Verify: GitHub Actions and `pip install` smoke.

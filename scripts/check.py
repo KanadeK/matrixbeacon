@@ -42,7 +42,7 @@ def main() -> int:
     run(sys.executable, "-m", "venv", "--system-site-packages", str(package_venv))
     venv_python = package_venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     wheel = next(dist.glob("*.whl"))
-    run(str(venv_python), "-m", "pip", "install", "--no-deps", str(wheel))
+    run(str(venv_python), "-m", "pip", "install", str(wheel))
     run(
         str(venv_python),
         "-m",

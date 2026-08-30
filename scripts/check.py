@@ -14,6 +14,8 @@ def run(*args: str) -> None:
 
 
 def main() -> int:
+    temp_root = ROOT / ".tmp"
+    temp_root.mkdir(exist_ok=True)
     run(
         sys.executable,
         "-m",
@@ -38,7 +40,7 @@ def main() -> int:
     if package_venv.exists():
         shutil.rmtree(package_venv)
     run(sys.executable, "-m", "venv", "--system-site-packages", str(package_venv))
-    venv_python = package_venv / "Scripts" / "python.exe"
+    venv_python = package_venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     wheel = next(dist.glob("*.whl"))
     run(str(venv_python), "-m", "pip", "install", "--no-deps", str(wheel))
     run(
